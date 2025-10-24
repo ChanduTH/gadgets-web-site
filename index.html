@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gadget Price Predictor | Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #121212;
+      color: #fff;
+      overflow: hidden;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(15px);
+      border-radius: 20px;
+      padding: 2.5rem;
+      width: 360px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7);
+      text-align: center;
+      animation: fadeIn 1s ease;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, #ff7b00, #ff2e63);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 1.5rem;
+    }
+
+    .gadget-img {
+      width: 120px;
+      height: auto;
+      margin-bottom: 1.5rem;
+      transition: transform 0.3s ease;
+    }
+
+    .gadget-img:hover {
+      transform: scale(1.05);
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .input-group {
+      position: relative;
+    }
+
+    input {
+      padding: 0.75rem 1rem;
+      border: none;
+      border-radius: 8px;
+      outline: none;
+      font-size: 0.95rem;
+      background: #1e1e1e;
+      color: #fff;
+      width: 100%;
+    }
+
+    input:focus {
+      box-shadow: 0 0 0 2px #ff7b00;
+    }
+
+    .toggle-password {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      font-size: 0.9rem;
+      color: #ff7b00;
+      user-select: none;
+    }
+
+    button {
+      background: linear-gradient(90deg, #ff7b00, #ff2e63);
+      color: white;
+      border: none;
+      padding: 0.75rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    .signup-text {
+      font-size: 0.9rem;
+      margin-top: 1rem;
+      color: #ccc;
+    }
+
+    .signup-text a {
+      color: #ff7b00;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .signup-text a:hover {
+      text-decoration: underline;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 400px) {
+      .container {
+        width: 90%;
+        padding: 2rem 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="logo">Gadget Price Predictor</div>
+    <img class="gadget-img" src="https://cdn.pixabay.com/photo/2017/01/22/19/20/devices-2007513_1280.png" alt="gadgets">
+    <form id="loginForm">
+      <div class="input-group">
+        <input type="email" placeholder="Enter your email" required />
+      </div>
+      <div class="input-group">
+        <input type="password" placeholder="Enter your password" id="password" required />
+        <span class="toggle-password" id="togglePassword">Show</span>
+      </div>
+      <button type="submit">Log In</button>
+    </form>
+    <div class="signup-text">
+      Don’t have an account? <a href="#">Sign up</a>
+    </div>
+  </div>
+
+  <script>
+    // Password toggle
+    const passwordInput = document.getElementById("password");
+    const togglePassword = document.getElementById("togglePassword");
+    togglePassword.addEventListener("click", () => {
+      if (passwordInput.type === "password") {
+        passwordInput.type = "text";
+        togglePassword.textContent = "Hide";
+      } else {
+        passwordInput.type = "password";
+        togglePassword.textContent = "Show";
+      }
+    });
+
+    // Login functionality
+    document.getElementById("loginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = e.target.querySelector('input[type="email"]').value;
+      const password = e.target.querySelector('input[type="password"]').value;
+
+      // Test credentials
+      if (email === "test@example.com" && password === "123456") {
+        localStorage.setItem("loggedIn", "true");
+        window.location.href = "search.html"; // Redirect to search page
+      } else {
+        alert("Invalid email or password.\nUse test@example.com / 123456");
+      }
+    });
+  </script>
+</body>
+</html>

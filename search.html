@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gadget Search | Gadget Price Predictor</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #121212;
+      color: #fff;
+      padding: 1rem;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, #ff7b00, #ff2e63);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    #logoutBtn {
+      padding: 0.5rem 1rem;
+      background: #ff2e63;
+      border: none;
+      border-radius: 8px;
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    #logoutBtn:hover {
+      opacity: 0.9;
+      transform: translateY(-2px);
+    }
+
+    #searchInput {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      margin-bottom: 1rem;
+      border-radius: 8px;
+      border: none;
+      font-size: 1rem;
+      outline: none;
+      background: #1e1e1e;
+      color: #fff;
+    }
+
+    .gadget-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .gadget-card {
+      background: #1e1e1e;
+      padding: 1rem;
+      border-radius: 12px;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .gadget-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(255, 46, 99, 0.3);
+    }
+
+    .gadget-card img {
+      width: 100px;
+      height: auto;
+      margin-bottom: 0.75rem;
+    }
+
+    .gadget-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .gadget-card p {
+      font-weight: 600;
+      color: #ff7b00;
+    }
+
+    @media (max-width: 500px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Gadget Price Predictor</div>
+    <button id="logoutBtn">Logout</button>
+  </header>
+
+  <input type="text" id="searchInput" placeholder="Search gadgets...">
+
+  <div class="gadget-container" id="gadgetContainer">
+    <!-- Gadget cards will be inserted here dynamically -->
+  </div>
+
+  <script>
+    // Redirect if not logged in
+    if (localStorage.getItem("loggedIn") !== "true") {
+      window.location.href = "index.html";
+    }
+
+    // Logout functionality
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      localStorage.removeItem("loggedIn");
+      window.location.href = "index.html";
+    });
+
+    // Gadget data
+    const gadgets = [
+      {
+        name: "Smartphone X",
+        price: "$799",
+        img: "https://cdn.pixabay.com/photo/2017/01/22/19/20/devices-2007513_1280.png"
+      },
+      {
+        name: "Wireless Earbuds",
+        price: "$129",
+        img: "https://cdn.pixabay.com/photo/2016/11/29/03/53/headphones-1868616_1280.jpg"
+      },
+      {
+        name: "Smartwatch Pro",
+        price: "$299",
+        img: "https://cdn.pixabay.com/photo/2016/11/18/14/31/smartwatch-1839876_1280.jpg"
+      },
+      {
+        name: "Laptop Ultra",
+        price: "$1299",
+        img: "https://cdn.pixabay.com/photo/2014/05/03/01/02/laptop-336704_1280.jpg"
+      },
+      {
+        name: "Gaming Console",
+        price: "$499",
+        img: "https://cdn.pixabay.com/photo/2015/01/21/14/14/game-console-606799_1280.jpg"
+      },
+      {
+        name: "Drone 4K",
+        price: "$899",
+        img: "https://cdn.pixabay.com/photo/2015/05/31/12/14/drone-791284_1280.jpg"
+      }
+    ];
+
+    const container = document.getElementById("gadgetContainer");
+
+    // Function to display gadgets
+    function displayGadgets(filteredGadgets) {
+      container.innerHTML = "";
+      filteredGadgets.forEach(gadget => {
+        const card = document.createElement("div");
+        card.className = "gadget-card";
+        card.innerHTML = `
+          <img src="${gadget.img}" alt="${gadget.name}">
+          <h3>${gadget.name}</h3>
+          <p>${gadget.price}</p>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // Initial display
+    displayGadgets(gadgets);
+
+    // Search filter
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      const query = e.target.value.toLowerCase();
+      const filtered = gadgets.filter(g => g.name.toLowerCase().includes(query));
+      displayGadgets(filtered);
+    });
+  </script>
+</body>
+</html>
